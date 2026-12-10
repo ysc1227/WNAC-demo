@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Audio examples for Wavescale Neural Audio Codec: Token-Efficient Multiscale Residual Quantization via Residual-Aware Scale Ordering.">
+  <meta name="theme-color" content="#234e6e">
+  <title>WNAC · Audio Examples</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#" aria-label="WNAC home">
+      <svg viewBox="0 0 32 26" aria-hidden="true"><path d="M2 7v12M8 10v6M14 12v2M20 10v6M26 7v12M32 4v18"/></svg>
+      WNAC<span>Audio examples</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#reconstruction">Reconstruction</a>
+      <a href="#generation">Generation</a>
+      <a href="https://github.com/ysc1227/WNAC" target="_blank" rel="noopener noreferrer">Code</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">Hanyang University · Audio research</p>
+      <h1 id="title">Wavescale<br>Neural Audio Codec<span class="title-dot">.</span></h1>
+      <p class="subtitle">Token-Efficient Multiscale Residual Quantization<br class="desktop-break"> via Residual-Aware Scale Ordering</p>
+      <p class="authors">Seung-Chan Yu <span>·</span> Chan-Yang Ju <span>·</span> Dong-Ho Lee</p>
+      <div class="hero-links">
+        <a class="button primary" href="#reconstruction">Listen to examples</a>
+        <a class="button secondary" href="https://github.com/ysc1227/WNAC" target="_blank" rel="noopener noreferrer">View code</a>
+        <a id="paper-link" class="button secondary" hidden target="_blank" rel="noopener noreferrer">Read paper</a>
+      </div>
+    </section>
+
+    <section class="overview" aria-labelledby="overview-title">
+      <div class="overview-copy">
+        <p class="eyebrow">A different order of scales</p>
+        <h2 id="overview-title">Fine detail, from the start.</h2>
+        <p>WNAC assigns temporal resolutions to residual quantization stages in a fine-to-coarse-to-fine schedule. For autoregressive generation, prediction starts at the coarse pivot and proceeds toward finer resolutions.</p>
+        <p>Explore codec reconstructions and generated audio separately below.</p>
+      </div>
+      <figure class="schedule">
+        <svg viewBox="0 0 440 166" role="img" aria-labelledby="schedule-title schedule-desc">
+          <title id="schedule-title">Schematic Wavescale codec schedule</title>
+          <desc id="schedule-desc">Bars represent temporal resolution along the codec's residual order, falling from fine to a coarse middle pivot and then rising back to fine. This is a conceptual diagram, not measured data.</desc>
+          <path class="schedule-guide" d="M30 122H410M220 22V132"/>
+          <g class="schedule-bars">
+            <path d="M42 30V122M70 39V122M98 49V122M126 61V122M154 75V122M182 91V122"/>
+            <path d="M258 91V122M286 75V122M314 61V122M342 49V122M370 39V122M398 30V122"/>
+          </g>
+          <path class="schedule-pivot" d="M220 106V122"/>
+          <g class="schedule-text"><text x="42" y="154" text-anchor="middle">Fine</text><text x="220" y="154" text-anchor="middle">Coarse pivot</text><text x="398" y="154" text-anchor="middle">Fine</text></g>
+        </svg>
+        <figcaption>Codec residual order <span>Conceptual schedule</span></figcaption>
+      </figure>
+    </section>
+
+    <div id="load-error" class="notice" role="alert" hidden></div>
+
+    <section id="reconstruction" class="listening-section" aria-labelledby="reconstruction-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Codec listening examples</p><h2 id="reconstruction-title">Reconstruction</h2></div>
+        <p>Compare each original recording with codec reconstructions at the indicated bitrate.</p>
+      </div>
+      <div class="sample-panel">
+        <div class="toolbar">
+          <div class="domain-filters" role="group" aria-label="Filter reconstruction examples by domain">
+            <button type="button" data-section="reconstruction" data-domain="all" aria-pressed="true">All audio</button>
+            <button type="button" data-section="reconstruction" data-domain="speech" aria-pressed="false">Speech</button>
+            <button type="button" data-section="reconstruction" data-domain="music" aria-pressed="false">Music</button>
+            <button type="button" data-section="reconstruction" data-domain="environment" aria-pressed="false">Environment</button>
+          </div>
+          <label class="rate-filter">Bitrate <select id="reconstruction-rate" aria-label="Filter reconstruction bitrate"><option value="all">All rates</option></select></label>
+        </div>
+        <div id="reconstruction-content" class="sample-content" aria-busy="true"><p class="loading">Loading examples…</p></div>
+        <div class="panel-footer"><span id="reconstruction-count" role="status"></span><span>Original and reconstruction share the same excerpt.</span></div>
+      </div>
+    </section>
+
+    <section id="generation" class="listening-section" aria-labelledby="generation-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Autoregressive listening examples</p><h2 id="generation-title">Generation</h2></div>
+        <p>Listen to different prediction schedules conditioned on the same source audio.</p>
+      </div>
+      <div class="sample-panel">
+        <div class="toolbar">
+          <div class="domain-filters" role="group" aria-label="Filter generation examples by domain">
+            <button type="button" data-section="generation" data-domain="all" aria-pressed="true">All audio</button>
+            <button type="button" data-section="generation" data-domain="speech" aria-pressed="false">Speech</button>
+            <button type="button" data-section="generation" data-domain="music" aria-pressed="false">Music</button>
+            <button type="button" data-section="generation" data-domain="environment" aria-pressed="false">Environment</button>
+          </div>
+          <label class="rate-filter">Bitrate <select id="generation-rate" aria-label="Filter generation bitrate"><option value="all">All rates</option></select></label>
+        </div>
+        <div id="generation-content" class="sample-content" aria-busy="true"><p class="loading">Loading examples…</p></div>
+        <div class="panel-footer"><span id="generation-count" role="status"></span><span>Conditions and sampling settings are shown with each example.</span></div>
+      </div>
+    </section>
+
+    <aside class="listening-note" aria-label="Listening controls">
+      <div>
+        <h3>Take a closer listen.</h3>
+        <p>Use headphones for subtle differences. Starting a player pauses the previous one.</p>
+      </div>
+      <label class="sync-control"><input type="checkbox" id="sync-position" checked> Match playback position within an example</label>
+    </aside>
+    <noscript><p class="notice">Enable JavaScript to load the audio comparison tables.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-name" href="#">Wavescale Neural Audio Codec</a>
+    <p>Seung-Chan Yu, Chan-Yang Ju &amp; Dong-Ho Lee · Hanyang University</p>
+    <a href="https://github.com/ysc1227/WNAC" target="_blank" rel="noopener noreferrer">Source code</a>
+  </footer>
+</body>
+</html>

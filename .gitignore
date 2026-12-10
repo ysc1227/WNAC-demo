@@ -1,0 +1,14 @@
+# Only intentionally selected public audio belongs in this directory.
+# These exceptions also override the parent research repository's media ignores.
+!/audio/
+!/audio/**
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.venv/
+node_modules/
+.cache/
+*.log
